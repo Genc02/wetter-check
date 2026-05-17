@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Wetter-Analyse 2025</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        input, button { padding: 10px; font-size: 16px; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🌍 Wetter Check (Sommer 2025)</h1>
+    <form method="POST">
+        <input type="text" name="city" placeholder="Z.B. Zermatt, Tokyo..." required>
+        <button type="submit">Daten abrufen</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if plot_url %}
+        <div class="card">
+            <h2>Ergebnisse für {{ city }}</h2>
+            <p><strong>Geplante Aktivität:</strong> {{ activity }}</p>
+            <p><strong>Ø Max-Temperatur:</strong> {{ avg_max_temp }} °C | <strong>Ø Min-Temperatur:</strong> {{ avg_min_temp }} °C</p>
+            <img src="data:image/png;base64,{{ plot_url }}" alt="Wetter Diagramm" style="max-width: 100%;">
+        </div>
+    {% endif %}
+</body>
+</html>
