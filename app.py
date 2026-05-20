@@ -21,6 +21,8 @@ def index():
 
             return render_template("index.html", city=loc.name, avg_max_temp=avg_max_temp,
                                    avg_min_temp=avg_min_temp, plot_url=plot_url, activity=loc.activity)
+        else:
+            return render_template('index.html', error=f"Der Ort '{city_name}' existiert nicht.")
     return render_template("index.html")
 
 
